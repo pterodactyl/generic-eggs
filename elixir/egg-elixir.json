@@ -11,10 +11,10 @@
     "features": null,
     "docker_images": {
         "Elixir Latest": "ghcr.io\/pterodactyl\/yolks:elixir_latest",
-        "Elixir 1.15": "ghcr.io\/ptero-eggs\/yolks:elixir_1.15",
+        "Elixir 1.15": "ghcr.io\/pterodactyl\/yolks:elixir_1.15",
         "Elixir 1.14": "ghcr.io\/pterodactyl\/yolks:elixir_1.14",
-        "Elixir 1.13": "ghcr.io\/ptero-eggs\/yolks:elixir_1.13",
-        "Elixir 1.12": "ghcr.io\/ptero-eggs\/yolks:elixir_1.12"
+        "Elixir 1.13": "ghcr.io\/pterodactyl\/yolks:elixir_1.13",
+        "Elixir 1.12": "ghcr.io\/pterodactyl\/yolks:elixir_1.12"
     },
     "file_denylist": [],
     "startup": "if [[ -d .git ]] && [[ {{AUTO_UPDATE}} == \"1\" ]]; then git pull; fi; mix deps.get; mix run --no-halt",

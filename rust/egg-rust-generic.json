@@ -11,9 +11,9 @@
     "features": null,
     "docker_images": {
         "ghcr.io\/pterodactyl\/yolks:rust_latest": "ghcr.io\/pterodactyl\/yolks:rust_latest",
-        "ghcr.io\/ptero-eggs\/yolks:rust_1.60": "ghcr.io\/ptero-eggs\/yolks:rust_1.60",
-        "ghcr.io\/ptero-eggs\/yolks:rust_1.56": "ghcr.io\/ptero-eggs\/yolks:rust_1.56",
-        "ghcr.io\/ptero-eggs\/yolks:rust_1.31": "ghcr.io\/ptero-eggs\/yolks:rust_1.31"
+        "ghcr.io\/pterodactyl\/yolks:rust_1.60": "ghcr.io\/pterodactyl\/yolks:rust_1.60",
+        "ghcr.io\/pterodactyl\/yolks:rust_1.56": "ghcr.io\/pterodactyl\/yolks:rust_1.56",
+        "ghcr.io\/pterodactyl\/yolks:rust_1.31": "ghcr.io\/pterodactyl\/yolks:rust_1.31"
     },
     "file_denylist": [],
     "startup": "if [[ -d .git ]] && [[ {{AUTO_UPDATE}} == \"1\" ]]; then git pull; fi; cargo run --release",

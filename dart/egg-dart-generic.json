@@ -12,9 +12,9 @@
     "docker_images": {
         "Dart_stable": "ghcr.io\/pterodactyl\/yolks:dart_stable",
         "Dart_3.3": "ghcr.io\/pterodactyl\/yolks:dart_3.3",
-        "Dart_2.19": "ghcr.io\/ptero-eggs\/yolks:dart_2.19",
-        "Dart_2.18": "ghcr.io\/ptero-eggs\/yolks:dart_2.18",
-        "Dart_2.17": "ghcr.io\/ptero-eggs\/yolks:dart_2.17"
+        "Dart_2.19": "ghcr.io\/pterodactyl\/yolks:dart_2.19",
+        "Dart_2.18": "ghcr.io\/pterodactyl\/yolks:dart_2.18",
+        "Dart_2.17": "ghcr.io\/pterodactyl\/yolks:dart_2.17"
     },
     "file_denylist": [],
     "startup": "if [[ -d .git ]] && [[ {{AUTO_RESET}} == \"1\" ]]; then git reset --hard; fi; if [[ -d .git ]] && [[ {{AUTO_UPDATE}} == \"1\" ]]; then git pull; fi; dart pub get; dart run",
