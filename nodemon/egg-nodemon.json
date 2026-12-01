@@ -10,10 +10,10 @@
     "description": "Nodemon javascript egg that automatically restarts the node application when file changes in the directory are detected\r\n\r\nThis will clone a git repo for a bot. it defaults to master if no branch is specified.\r\n\r\nInstalls the node_modules on install. If you set user_upload, then I assume you know what you are doing.",
     "features": null,
     "docker_images": {
-        "Nodejs 24": "ghcr.io\/ptero-eggs\/yolks:nodejs_24",
+        "Nodejs 24": "ghcr.io\/pterodactyl\/yolks:nodejs_24",
         "Nodejs 23": "ghcr.io\/ptero-eggs\/yolks:nodejs_23",
-        "Nodejs 22": "ghcr.io\/ptero-eggs\/yolks:nodejs_22",
-        "Nodejs 21": "ghcr.io\/ptero-eggs\/yolks:nodejs_21",
+        "Nodejs 22": "ghcr.io\/pterodactyl\/yolks:nodejs_22",
+        "Nodejs 21": "ghcr.io\/pterodactyl\/yolks:nodejs_21",
         "Nodejs 20": "ghcr.io\/ptero-eggs\/yolks:nodejs_20",
         "Nodejs 19": "ghcr.io\/ptero-eggs\/yolks:nodejs_19",
         "Nodejs 18": "ghcr.io\/ptero-eggs\/yolks:nodejs_18",

@@ -11,10 +11,10 @@
     "features": null,
     "docker_images": {
         "Nodejs 25": "ghcr.io\/ptero-eggs\/yolks:nodejs_25",
-        "Nodejs 24": "ghcr.io\/ptero-eggs\/yolks:nodejs_24",
+        "Nodejs 24": "ghcr.io\/pterodactyl\/yolks:nodejs_24",
         "Nodejs 23": "ghcr.io\/ptero-eggs\/yolks:nodejs_23",
-        "Nodejs 22": "ghcr.io\/ptero-eggs\/yolks:nodejs_22",
-        "Nodejs 21": "ghcr.io\/ptero-eggs\/yolks:nodejs_21",
+        "Nodejs 22": "ghcr.io\/pterodactyl\/yolks:nodejs_22",
+        "Nodejs 21": "ghcr.io\/pterodactyl\/yolks:nodejs_21",
         "Nodejs 20": "ghcr.io\/ptero-eggs\/yolks:nodejs_20",
         "Nodejs 19": "ghcr.io\/ptero-eggs\/yolks:nodejs_19",
         "Nodejs 18": "ghcr.io\/ptero-eggs\/yolks:nodejs_18",

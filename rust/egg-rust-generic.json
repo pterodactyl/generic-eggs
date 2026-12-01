@@ -10,7 +10,7 @@
     "description": "Creates a container that runs rust with cargo.",
     "features": null,
     "docker_images": {
-        "ghcr.io\/ptero-eggs\/yolks:rust_latest": "ghcr.io\/ptero-eggs\/yolks:rust_latest",
+        "ghcr.io\/pterodactyl\/yolks:rust_latest": "ghcr.io\/pterodactyl\/yolks:rust_latest",
         "ghcr.io\/ptero-eggs\/yolks:rust_1.60": "ghcr.io\/ptero-eggs\/yolks:rust_1.60",
         "ghcr.io\/ptero-eggs\/yolks:rust_1.56": "ghcr.io\/ptero-eggs\/yolks:rust_1.56",
         "ghcr.io\/ptero-eggs\/yolks:rust_1.31": "ghcr.io\/ptero-eggs\/yolks:rust_1.31"
