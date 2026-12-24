@@ -1,0 +1,92 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED FOR PTERODACTYL PANEL IMPORT",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-12-24T00:00:00+00:00",
+    "name": "train generic",
+    "author": "39306849+BallisticOK@users.noreply.github.com",
+    "description": "Runs programs written in the Train language (https://trainlang.xyz).",
+    "features": null,
+    "docker_images": {
+        "Debian": "ghcr.io/pterodactyl/yolks:debian_bookworm"
+    },
+    "file_denylist": [],
+    "startup": "if [[ -d .git ]] && [[ {{AUTO_UPDATE}} == \"1\" ]]; then git pull; fi; export TRAIN_HOME=/home/container/.train PORT={{SERVER_PORT}}; .train/toolchain/bin/train depart --release",
+    "config": {
+        "files": "{}",
+        "startup": "{\"done\":[\"change this part\",\"The website is open on port\"]}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\n# Train installation script\n#\n# Server files: /mnt/server\nset -e\nmkdir -p /mnt/server\ncd /mnt/server\n\n## project\nif [ -d .git ]; then\n    echo \"There is a repository here already, it is updated at the next start\"\nelif [ -n \"${GIT_ADDRESS}\" ]; then\n    if [ -n \"$(ls -A . | grep -vx .train)\" ]; then\n        echo \"/mnt/server is not empty, closing out without touching anything\"\n        exit 10\n    fi\n    rm -rf .train\n    AUTH=()\n    if [ -n \"${ACCESS_TOKEN}\" ]; then\n        AUTH=(-c \"http.extraHeader=Authorization: Basic $(printf '%s:%s' \"${USERNAME:-git}\" \"${ACCESS_TOKEN}\" | base64 -w 0)\")\n    fi\n    git \"${AUTH[@]}\" clone ${BRANCH:+--branch \"${BRANCH}\"} \"${GIT_ADDRESS}\" .\n    # Keep the login for the pull at startup. It is readable by the server's users only.\n    if [ -n \"${ACCESS_TOKEN}\" ]; then git config http.extraHeader \"${AUTH[1]#http.extraHeader=}\"; fi\n    echo \".train/\" >> .git/info/exclude\nelif [ ! -f manifest.freight ]; then\n    mkdir -p src\n    cat > manifest.freight <<'MANIFEST'\nfreight {\n    name: \"my-website\",\n    version: \"0.1.0\",\n    edition: \"2026\",\n\n    dependencies {\n        env: \"^0.2.0\",\n        json: \"^0.1.0\",\n        net: \"^0.1.1\",\n    }\n}\nMANIFEST\n    cat > src/main.train <<'MAIN'\nboard env;\nboard json;\nboard net;\n\n// A small website. Change `page` to add pages.\n\nfn s(text: str) -> String { String.from(text) }\n\nstruct Page { status: str, body: String }\n\nfn page(path: String) -> Page {\n    if path == s(\"/\") { return Page { status: \"200 OK\", body: s(\"<h1>All aboard!</h1><p>This website is written in Train. <a href=\\\"/about\\\">About</a></p>\") }; }\n    if path == s(\"/about\") { return Page { status: \"200 OK\", body: s(\"<h1>About</h1><p>It runs on time.</p>\") }; }\n    Page { status: \"404 Not Found\", body: s(\"<h1>404</h1><p>This train does not stop here.</p>\") }\n}\n\n// The path in `GET /about?x=1 HTTP/1.1`.\nfn path_of(request: String) -> String {\n    let mut from: u64 = 0;\n    while from < request.len() && request.byte(from) != 32 { from += 1; }\n    from += 1;\n    let mut to = from;\n    while to < request.len() && request.byte(to) != 32 && request.byte(to) != 63 && request.byte(to) > 31 { to += 1; }\n    if to <= from || to >= request.len() { return s(\"/\"); }\n    request.slice(from, to)\n}\n\nfn text_of(data: Vec<u8>) -> String {\n    let mut out = String.new();\n    for b in data { if b < 128 { out.push(b as char); } }\n    out\n}\n\ndepart {\n    let port = json.parse(env.get_or(s(\"PORT\"), s(\"8080\"))).int(String.new()) as u64;\n    let server = net.listen(s(\"0.0.0.0\"), port);\n    if !server.ok {\n        say(\"Cannot listen on port {port}\");\n        return;\n    }\n    say(\"The website is open on port {port}\");\n    loop {\n        let mut visitor = server.accept(1000);\n        if !visitor.ok { continue; }\n        let request = visitor.read(8192, 2000);\n        if request.ok && request.bytes.len() > 0 {\n            let path = path_of(text_of(request.bytes));\n            let p = page(path);\n            let body: String = \"<!doctype html><meta charset=\\\"utf-8\\\"><title>My Train website</title>{p.body}\";\n            visitor.write_text(\"HTTP/1.1 {p.status}\\r\\nContent-Type: text/html; charset=utf-8\\r\\nContent-Length: {body.len()}\\r\\nConnection: close\\r\\n\\r\\n{body}\");\n        }\n        visitor.close();\n    }\n}\nMAIN\nfi\n\n## toolchain\nRELEASES=\"https://github.com/cachenetworks/Train/releases\"\nif [ -z \"${TRAIN_VERSION}\" ] || [ \"${TRAIN_VERSION}\" == \"latest\" ]; then\n    TRAIN_VERSION=$(curl -fsSLI -o /dev/null -w '%{url_effective}' \"${RELEASES}/latest\" | sed -n 's|.*/tag/v||p')\nfi\nFILE=\"train-${TRAIN_VERSION#v}-linux-x86_64.tar.gz\"\necho \"Fetching Train ${TRAIN_VERSION}\"\ncurl -fsSL -o \"/tmp/${FILE}\" \"${RELEASES}/download/v${TRAIN_VERSION#v}/${FILE}\"\nSUM=$(curl -fsSL \"${RELEASES}/download/v${TRAIN_VERSION#v}/${FILE}.sha256\" | cut -d' ' -f1)\necho \"${SUM}  /tmp/${FILE}\" | sha256sum -c -\nrm -rf .train/toolchain\nmkdir -p .train/toolchain\ntar --no-same-owner -xzf \"/tmp/${FILE}\" -C .train/toolchain --strip-components=1\n\necho \"install complete\"\n",
+            "container": "ghcr.io/pterodactyl/installers:debian_bookworm",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Git Repository",
+            "description": "The https address of a repository to run. Empty to upload files or to use a starter.",
+            "env_variable": "GIT_ADDRESS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255",
+            "field_type": "text"
+        },
+        {
+            "name": "Git Branch",
+            "description": "Empty for the main one.",
+            "env_variable": "BRANCH",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:100",
+            "field_type": "text"
+        },
+        {
+            "name": "Git Username",
+            "description": "Only for private repositories.",
+            "env_variable": "USERNAME",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:255",
+            "field_type": "text"
+        },
+        {
+            "name": "Git Access Token",
+            "description": "Only for private repositories.",
+            "env_variable": "ACCESS_TOKEN",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "nullable|string|max:512",
+            "field_type": "text"
+        },
+        {
+            "name": "Auto Update",
+            "description": "Pull the newest code from Git at every start.",
+            "env_variable": "AUTO_UPDATE",
+            "default_value": "0",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|boolean",
+            "field_type": "text"
+        },
+        {
+            "name": "Train Version",
+            "description": "latest, or a version such as 2.2.0. Reinstall the server to change it.",
+            "env_variable": "TRAIN_VERSION",
+            "default_value": "latest",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:20",
+            "field_type": "text"
+        }
+    ]
+}
