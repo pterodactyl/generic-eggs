@@ -59,3 +59,8 @@ A generic Python language egg
 
 [rust](https://www.rust-lang.org/)
 A generic Rust language egg
+
+### [Train](train)
+
+[train](https://trainlang.xyz/)
+A generic Train language egg
